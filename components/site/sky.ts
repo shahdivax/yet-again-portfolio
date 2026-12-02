@@ -19,11 +19,16 @@ export const SKY_NAME: Record<Sky, string> = {
 export const COVER = { width: 1536, height: 1024, sizes: "(max-width: 719px) 100vw, 920px" };
 export const coverSrc = (s: Sky) => `/site/art/cover-${s}.webp`;
 
-/** sessionStorage keys. `bootSky` repeats both strings because it must stay self-contained. */
+/**
+ * Storage keys. The dial's choice lasts for the tab (sessionStorage); the last known place is kept
+ * across visits (localStorage) so the first paint is usually right, and is looked up again on
+ * every visit anyway. `bootSky` repeats both strings because it must stay self-contained.
+ */
 const CHOICE_KEY = "divax-sky";
 const PLACE_KEY = "divax-place";
 
-export type Place = { lat: number; lon: number };
+/** Where the visitor is, roughly, and their IANA timezone (the device clock can't be trusted: VPNs and travel). */
+export type Place = { lat: number; lon: number; tz?: string };
 
 /**
  * Works out the sky and writes it to <html data-sky>: the visitor's pick from the dial if they made
@@ -47,11 +52,13 @@ export function bootSky(preload?: Record<string, { srcSet?: string; sizes?: stri
             // Until the IP lookup lands, the timezone offset is a fair guess at longitude.
             let lat = 20;
             let lon = -d.getTimezoneOffset() / 4;
+            let tz = "";
             try {
-                const c = JSON.parse(sessionStorage.getItem("divax-place") || "null");
+                const c = JSON.parse(localStorage.getItem("divax-place") || "null");
                 if (c && typeof c.lat === "number" && typeof c.lon === "number") {
                     lat = c.lat;
                     lon = c.lon;
+                    tz = typeof c.tz === "string" ? c.tz : "";
                 }
             } catch {}
             const rad = Math.PI / 180;
@@ -61,7 +68,20 @@ export function bootSky(preload?: Record<string, { srcSet?: string; sizes?: stri
             const eot = 9.87 * Math.sin(2 * b) - 7.53 * Math.cos(b) - 1.5 * Math.sin(b);
             const solar = (((d.getUTCHours() + d.getUTCMinutes() / 60 + lon / 15 + eot / 60) % 24) + 24) % 24;
             const elevation = Math.asin(Math.sin(lat * rad) * Math.sin(decl) + Math.cos(lat * rad) * Math.cos(decl) * Math.cos((solar - 12) * 15 * rad)) / rad;
-            const hour = d.getHours() + d.getMinutes() / 60;
+            // The small hours go by the clock where the visitor is, not the device's.
+            let hour = d.getHours() + d.getMinutes() / 60;
+            if (tz) {
+                try {
+                    const parts = new Intl.DateTimeFormat("en-GB", { timeZone: tz, hour: "numeric", minute: "numeric", hourCycle: "h23" }).formatToParts(d);
+                    let h = -1;
+                    let m = 0;
+                    for (const p of parts) {
+                        if (p.type === "hour") h = Number(p.value);
+                        if (p.type === "minute") m = Number(p.value);
+                    }
+                    if (h >= 0) hour = h + m / 60;
+                } catch {}
+            }
             sky = elevation > 7 ? "day" : elevation > -7 ? (solar < 12 ? "dawn" : "dusk") : hour >= 1 && hour < 5.5 ? "sleep" : "night";
         }
         const forced = new URLSearchParams(location.search).get("sky");
@@ -138,21 +158,30 @@ export function refreshSky(): Sky {
     return currentSky();
 }
 
+/** One decimal place (about 11 km) is plenty for the sun, and no more precise than needed. */
+const round = (n: number) => Math.round(n * 10) / 10;
+const num = (v: unknown) => (typeof v === "number" && Number.isFinite(v) ? v : typeof v === "string" && v.trim() && Number.isFinite(Number(v)) ? Number(v) : null);
+
+/** Turns any of the three services' answers into a Place, or null if it isn't one. */
+function toPlace(lat: unknown, lon: unknown, tz: unknown): Place | null {
+    const a = num(lat);
+    const b = num(lon);
+    if (a === null || b === null || (a === 0 && b === 0)) return null;
+    return { lat: round(a), lon: round(b), ...(typeof tz === "string" && tz ? { tz } : {}) };
+}
+
 /**
- * Locates the visitor by IP so the sun is worked out for their actual city. First from this
- * site's own /api/where (Vercel's geolocation headers), then two free keyless services for when
- * it runs elsewhere. Nothing is stored server-side; the result is kept for this browser session.
- * If all three fail, bootSky keeps using the timezone guess.
+ * Locates the visitor by IP, on every visit, so a VPN or a trip abroad is picked up on the next
+ * reload. Free keyless services first (ipapi.co, then ipwho.is), then this site's own /api/where,
+ * which reads Vercel's geolocation headers. If all three fail, bootSky keeps the timezone guess.
+ * Nothing is stored server-side; the result stays in this browser.
  */
 export async function locateVisitor(): Promise<void> {
-    try {
-        if (sessionStorage.getItem(PLACE_KEY)) return;
-    } catch {}
     const attempt = async (url: string, map: (j: Record<string, unknown>) => Place | null) => {
         const ctrl = new AbortController();
-        const t = setTimeout(() => ctrl.abort(), 3000);
+        const t = setTimeout(() => ctrl.abort(), 3500);
         try {
-            const r = await fetch(url, { signal: ctrl.signal });
+            const r = await fetch(url, { signal: ctrl.signal, cache: "no-store" });
             return r.status === 200 ? map(await r.json()) : null;
         } catch {
             return null;
@@ -160,13 +189,13 @@ export async function locateVisitor(): Promise<void> {
             clearTimeout(t);
         }
     };
-    const own = (j: Record<string, unknown>) => (typeof j.lat === "number" && typeof j.lon === "number" ? { lat: j.lat, lon: j.lon } : null);
     const place =
-        (await attempt("/api/where", own)) ??
-        (await attempt("https://ipapi.co/json/", (j) => (typeof j.latitude === "number" && typeof j.longitude === "number" ? { lat: j.latitude, lon: j.longitude } : null))) ??
-        (await attempt("https://ipwho.is/", (j) => (j.success && typeof j.latitude === "number" && typeof j.longitude === "number" ? { lat: j.latitude, lon: j.longitude } : null)));
+        (await attempt("https://ipapi.co/json/", (j) => (j.error ? null : toPlace(j.latitude, j.longitude, j.timezone)))) ??
+        (await attempt("https://ipwho.is/", (j) => (j.success ? toPlace(j.latitude, j.longitude, (j.timezone as { id?: string } | undefined)?.id) : null))) ??
+        (await attempt("/api/where", (j) => toPlace(j.lat, j.lon, j.tz)));
     if (!place) return;
     try {
-        sessionStorage.setItem(PLACE_KEY, JSON.stringify(place));
+        localStorage.setItem(PLACE_KEY, JSON.stringify(place));
+        sessionStorage.removeItem(PLACE_KEY);
     } catch {}
 }
