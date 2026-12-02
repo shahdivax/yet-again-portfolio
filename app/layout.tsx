@@ -1,29 +1,32 @@
-import type { Metadata } from "next";
-import { Geist, Geist_Mono, Syne } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { getImageProps } from "next/image";
+import { Alegreya, Alegreya_Sans } from "next/font/google";
+import { COVER, SKIES, bootSky, coverSrc } from "@/components/site/sky";
 import "./globals.css";
-import { ThemeProvider } from "../components/theme-provider";
-import { ChatBot } from "../components/ChatBot";
-import RoamingPets from "../components/pets";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+// A book face for a site drawn like a picture book: Alegreya for names and titles, its sans for the small print.
+const alegreya = Alegreya({
+  variable: "--font-alegreya",
   subsets: ["latin"],
+  style: ["normal", "italic"],
 });
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const alegreyaSans = Alegreya_Sans({
+  variable: "--font-alegreya-sans",
   subsets: ["latin"],
+  weight: ["400", "500"],
+  style: ["normal", "italic"],
 });
-const syne = Syne({
-  variable: "--font-syne",
-  subsets: ["latin"],
-});
+
+const description = "AI/ML engineer in Surat, India. Sanskrit language models, a GPT pretrained from scratch, and a small walking robot.";
+
 export const metadata: Metadata = {
   metadataBase: new URL("https://divaxshah.com"),
   title: "Divax Shah",
-  description: "AI Engineer & Founder building premium-grade AI systems, commercial SaaS products, and fine-tuning specialized LLMs/VLMs.",
+  description,
+  manifest: "/site.webmanifest",
   openGraph: {
-    title: "Divax Shah | AI Engineer & Founder",
-    description: "Building premium-grade AI systems, commercial SaaS products, and fine-tuning specialized LLMs/VLMs.",
+    title: "Divax Shah",
+    description,
     url: "https://divaxshah.com",
     siteName: "Divax Shah",
     locale: "en_US",
@@ -31,34 +34,36 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Divax Shah | AI Engineer & Founder",
-    description: "Building premium-grade AI systems, commercial SaaS products, and fine-tuning specialized LLMs/VLMs.",
+    title: "Divax Shah",
+    description,
     creator: "@divax_shah_",
   },
 };
+
+// The same srcset next/image renders for each room drawing, so the head script can preload the right one.
+const covers = Object.fromEntries(
+  SKIES.map((s) => {
+    const { props } = getImageProps({ src: coverSrc(s), alt: "", ...COVER });
+    return [s, { srcSet: props.srcSet, sizes: props.sizes }];
+  }),
+);
+
+export const viewport: Viewport = {
+  themeColor: "#F8EDDC",
+};
+
 export default function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning className="scroll-smooth">
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} ${syne.variable} antialiased selection:bg-[var(--color-accent)] selection:text-black relative z-0`}
-      >
-        <ThemeProvider
-          attribute="class"
-          defaultTheme="light"
-          enableSystem
-          disableTransitionOnChange
-        >
-          <div className="relative z-[2] w-full overflow-hidden min-h-screen dot-grid-bg">
-            {children}
-          </div>
-          <ChatBot />
-          <RoamingPets />
-        </ThemeProvider>
-      </body>
+    <html lang="en" suppressHydrationWarning data-sky="day">
+      <head>
+        {/* Picks the room for the visitor's time of day before first paint. */}
+        <script dangerouslySetInnerHTML={{ __html: `(${bootSky.toString()})(${JSON.stringify(covers)})` }} />
+      </head>
+      <body className={`${alegreya.variable} ${alegreyaSans.variable} font-sans antialiased`}>{children}</body>
     </html>
   );
 }
