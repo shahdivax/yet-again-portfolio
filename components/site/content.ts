@@ -88,8 +88,6 @@ export const minors: Work[] = [
         links: [
             { label: "sticker.divaxshah.com", href: "https://sticker.divaxshah.com" },
             { label: "X video downloader", href: "https://sticker.divaxshah.com/x-video-downloader" },
-            { label: "Code", href: "https://github.com/shahdivax/sticker-maker" },
-            { label: "Product Hunt", href: "https://www.producthunt.com/products/peel-10" },
             { label: "▶ Watch the launch night", href: "/site/video/peel-launch.mp4" },
         ],
     },

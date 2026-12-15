@@ -415,7 +415,6 @@ function Feature({ work, flip }: { work: Work; flip: boolean }) {
 const MINOR_TILT = [-3, 2.5, -1.5];
 
 function Minor({ work, index }: { work: Work; index: number }) {
-    const link = work.links[0];
     return (
         <li className="minor">
             <Print art={work.art[0]} tilt={MINOR_TILT[index % MINOR_TILT.length]} delay={[0, 70, 120][index] ?? 0} className="minor-art" sizes="(max-width: 719px) 30vw, 240px" />
@@ -425,11 +424,13 @@ function Minor({ work, index }: { work: Work; index: number }) {
                     <span className="work-year">{work.year}</span>
                 </h3>
                 <p className="work-body">{work.body}</p>
-                {link && (
+                {work.links.length > 0 && (
                     <p className="work-links">
-                        <a href={link.href} target="_blank" rel="noreferrer" className="ink-link">
-                            {link.label}
-                        </a>
+                        {work.links.map((l) => (
+                            <a key={l.href} href={l.href} target="_blank" rel="noreferrer" className="ink-link">
+                                {l.label}
+                            </a>
+                        ))}
                     </p>
                 )}
             </div>
