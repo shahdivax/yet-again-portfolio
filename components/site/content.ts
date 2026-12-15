@@ -90,6 +90,7 @@ export const minors: Work[] = [
             { label: "X video downloader", href: "https://sticker.divaxshah.com/x-video-downloader" },
             { label: "Code", href: "https://github.com/shahdivax/sticker-maker" },
             { label: "Product Hunt", href: "https://www.producthunt.com/products/peel-10" },
+            { label: "▶ Watch the launch night", href: "/site/video/peel-launch.mp4" },
         ],
     },
     {
