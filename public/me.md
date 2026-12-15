@@ -61,7 +61,7 @@ Tags: SaaS, image generation, video generation, audio generation, multimodal AI,
 
 ### The Last Diya
 
-URL: https://the-last-diya.vercel.app
+URL: https://the-last-diya.divaxshah.com (play at https://the-last-diya.divaxshah.com/play)
 
 A Souls-like action RPG from Indian folklore that runs free in the browser. "She saved one flame from the fire. Dawn never came again." For a thousand years the Great Pyre burned at the heart of Antaral, and every morning rose out of its fire. One night a keeper carried one small flame back out, and the King sealed the gate behind her. With nothing left to burn, the mornings stopped, and the dead came home. You play that keeper. The flame in your lamp is Deepa, a little girl who doesn't know she died.
 

@@ -86,7 +86,7 @@ export const minors: Work[] = [
         art: ["w-diya"],
         body: "A Souls-like action RPG from Indian folklore that runs free in the browser. You carry the last flame out of the Great Pyre, and dawn stops coming. Six regions with no loading screens, 15 bosses, 12 weapons, full voice acting and five endings, built in Phaser 4 and TypeScript.",
         links: [
-            { label: "Play it", href: "https://the-last-diya.vercel.app" },
+            { label: "Play it", href: "https://the-last-diya.divaxshah.com/play" },
             { label: "▶ Watch the trailer", href: "/site/video/the-last-diya-trailer.mp4" },
         ],
     },
