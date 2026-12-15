@@ -45,7 +45,7 @@ Created generative synthetic-data pipelines using Python, Gradio, and PyTorch.
 
 ### Rented Souls [Avatars]
 
-URL: https://soul.rentedsouls.com
+URL: https://soul.divaxshah.com
 
 Enterprise AI digital persona platform for creating dynamic avatars, voice clones, and talking videos.
 
@@ -53,7 +53,7 @@ Tags: SaaS, AI avatars, TTS, video generation, founder.
 
 ### Rented Souls [Everything]
 
-URL: https://rentedsouls.com
+URL: https://rentedsouls.divaxshah.com
 
 One-prompt creative production suite for images, video, and audio. It provides a unified credit wallet, multimodal model routing, pipeline mode, and regional-language creative direction across Hindi, Gujarati, Tamil, Bengali, Marathi, and Hinglish.
 

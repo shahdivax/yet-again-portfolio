@@ -48,8 +48,8 @@ ${channel.about}
 - Series: "Build My Own Robot From Scratch in 60 Days" (https://www.youtube.com/playlist?list=PLYVUPlpHemvU) and "3D Printing" (https://www.youtube.com/playlist?list=PLK2IHQTf3RuE), about printing and designing things.
 
 HIS PRODUCTS IN MORE DETAIL:
-- **Rented Souls [Everything]** (https://rentedsouls.com): a one-prompt creative studio for images, video and audio. One credit wallet across model routes, a pipeline mode from prompt to image to video to music to export, and prompts in Hindi, Gujarati, Tamil, Bengali, Marathi and Hinglish.
-- **Rented Souls [Avatars]** (https://soul.rentedsouls.com): upload a photo, generate AI avatars in many styles, then turn them into talking videos with speech synthesis. Built solo.
+- **Rented Souls [Everything]** (https://rentedsouls.divaxshah.com): a one-prompt creative studio for images, video and audio. One credit wallet across model routes, a pipeline mode from prompt to image to video to music to export, and prompts in Hindi, Gujarati, Tamil, Bengali, Marathi and Hinglish.
+- **Rented Souls [Avatars]** (https://soul.divaxshah.com): upload a photo, generate AI avatars in many styles, then turn them into talking videos with speech synthesis. Built solo.
 - **YourHumanizer** (https://www.yourhumanizer.com): a free, privacy-first tool that rewrites AI-generated text so it reads naturally. No sign-up, nothing saved. He co-founded it.
 
 OTHER MODELS:

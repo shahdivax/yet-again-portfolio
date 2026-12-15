@@ -92,7 +92,10 @@ export const minors: Work[] = [
         year: "2025",
         art: ["w-souls"],
         body: "An AI creative studio for Indian creators. One prompt becomes an image, a video and music, paid from one wallet, and you can write it in Hindi, Gujarati or Tamil.",
-        links: [{ label: "rentedsouls.com", href: "https://rentedsouls.com" }],
+        links: [
+            { label: "Everything", href: "https://rentedsouls.divaxshah.com" },
+            { label: "Avatars", href: "https://soul.divaxshah.com" },
+        ],
     },
     {
         title: "YourHumanizer",
