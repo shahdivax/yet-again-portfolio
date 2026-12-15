@@ -71,13 +71,13 @@ Built solo with Vue 3 and Vite, running as a Cloudflare Worker on the free plan.
 
 Tags: web app, video processing, in-browser encoding, Cloudflare Workers, solo.
 
-### Your Humanizer
+### Flux sticker LoRA
 
-URL: https://yourhumanizer.com
+URL: https://huggingface.co/diabolic6045/Flux_Sticker_Lora
 
-AI text humanization product that transforms LLM-generated writing into more natural human-style prose.
+A LoRA for FLUX.1-dev that generates die-cut sticker art when the prompt includes the trigger "5t1cker 5ty1e". It is his most-liked model, with 31 likes, 9,261 all-time downloads, and 65 Hugging Face Spaces using it (Dec 15 2026).
 
-Tags: SaaS, LLM routing, NLP, text transformation, co-founder.
+Tags: diffusion, FLUX.1, LoRA, image generation.
 
 ### Sanskrit Qwen2.5-7B Translate V2
 

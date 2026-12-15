@@ -102,23 +102,23 @@ export const minors: Work[] = [
         title: "Rented Souls",
         year: "2025",
         art: ["w-souls"],
-        body: "An AI creative studio for Indian creators. One prompt becomes an image, a video and music, paid from one wallet, and you can write it in Hindi, Gujarati or Tamil.",
+        body: "Two AI products I built and run on my own. Avatars turns a photo into avatars in many styles, then into talking videos. Everything turns one prompt into an image, a video and music, paid from one credit wallet, and takes prompts in Hindi, Gujarati or Tamil.",
         links: [
             { label: "Everything", href: "https://rentedsouls.divaxshah.com" },
             { label: "Avatars", href: "https://soul.divaxshah.com" },
         ],
     },
     {
-        title: "YourHumanizer",
-        year: "2025",
-        art: ["w-humanizer"],
-        body: "Rewrites AI-generated text so it reads the way a person would write it. Free, no login, and nothing you paste is saved.",
-        links: [{ label: "yourhumanizer.com", href: "https://www.yourhumanizer.com" }],
+        title: "Flux sticker LoRA",
+        year: "2024",
+        art: ["w-sticker-lora"],
+        body: "A LoRA that makes FLUX.1-dev draw die-cut stickers when a prompt ends with \"5t1cker 5ty1e\". It's my most-liked model: 31 likes, 9,261 downloads, and 65 Hugging Face Spaces use it.",
+        links: [{ label: "Model", href: "https://huggingface.co/diabolic6045/Flux_Sticker_Lora" }],
     },
 ];
 
 export const smaller = {
-    text: "Flux LoRAs for stickers and wallpapers, a C-3PO voice for XTTS-v2, and a Gemma 2 adapter that plays chess.",
+    text: "A Flux LoRA for wallpapers, a C-3PO voice for XTTS-v2, and a Gemma 2 adapter that plays chess.",
     href: "https://huggingface.co/diabolic6045",
 };
 

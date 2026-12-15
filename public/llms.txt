@@ -55,10 +55,11 @@ peel.
 - Built solo with Vue 3, Vite and gifenc, running as a Cloudflare Worker on the free plan.
 - Tags: web app, video processing, in-browser encoding, Cloudflare Workers, solo.
 
-Your Humanizer
-- URL: https://yourhumanizer.com
-- AI text humanization product for transforming LLM-generated writing into more natural human-style prose.
-- Tags: SaaS, LLM routing, NLP, text transformation, co-founder.
+Flux sticker LoRA
+- URL: https://huggingface.co/diabolic6045/Flux_Sticker_Lora
+- LoRA for FLUX.1-dev that generates die-cut sticker art. Trigger: "5t1cker 5ty1e".
+- His most-liked model: 31 likes, 9,261 all-time downloads, used by 65 Hugging Face Spaces (Dec 15 2026).
+- Tags: diffusion, FLUX.1, LoRA, image generation.
 
 Sanskrit Qwen2.5-7B Translate V2
 - URL: https://huggingface.co/diabolic6045/Sanskrit-qwen-7B-Translate-v2
