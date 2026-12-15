@@ -43,6 +43,16 @@ Rented Souls [Everything]
 - Regional language focus includes Hindi, Gujarati, Tamil, Bengali, Marathi, and Hinglish.
 - Tags: SaaS, image generation, video generation, audio generation, multimodal AI, credits.
 
+The Last Diya
+- URL: https://the-last-diya.vercel.app
+- Trailer: https://www.divaxshah.com/site/video/the-last-diya-trailer.mp4
+- Souls-like action RPG from Indian folklore that runs free in the browser. "She saved one flame from the fire. Dawn never came again."
+- Six connected regions with no loading screens, 15 bosses (7 main, 8 optional), 12 weapons, 8 talismans, 4 flame arts, fully voiced, original score, 5 endings.
+- Combat with stamina, dodge rolls, parries and poise breaks; the lamp is a light mechanic for stealth and pushing back the dark.
+- Built solo with Phaser 4, TypeScript and Vite on Vercel. Deterministic combat simulation with 142 Vitest tests and Playwright checks. Landing page uses GSAP, a WebGL shader and parallax.
+- Art, voices and music made with AI tools, then edited and assembled by hand. Not open source.
+- Tags: game, action RPG, Phaser, TypeScript, WebGL, solo.
+
 peel.
 - URL: https://sticker.divaxshah.com
 - X video downloader: https://sticker.divaxshah.com/x-video-downloader

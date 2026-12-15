@@ -59,6 +59,20 @@ One-prompt creative production suite for images, video, and audio. It provides a
 
 Tags: SaaS, image generation, video generation, audio generation, multimodal AI, credits.
 
+### The Last Diya
+
+URL: https://the-last-diya.vercel.app
+
+A Souls-like action RPG from Indian folklore that runs free in the browser. "She saved one flame from the fire. Dawn never came again." For a thousand years the Great Pyre burned at the heart of Antaral, and every morning rose out of its fire. One night a keeper carried one small flame back out, and the King sealed the gate behind her. With nothing left to burn, the mornings stopped, and the dead came home. You play that keeper. The flame in your lamp is Deepa, a little girl who doesn't know she died.
+
+Six regions in one connected world with no loading screens, 15 bosses (7 main and 8 optional) each with a painted intro, 12 weapons with their own move sets, 8 talismans, 4 flame arts, and helpers called the Remembered. Combat uses stamina, dodge rolls, parries and poise breaks, and the lamp doubles as a light mechanic: cover it to sneak, raise it to push back the dark. Fully voiced, with an original score for each region and boss, and choices that lead to 5 endings.
+
+Built solo with Phaser 4, TypeScript and Vite, deployed on Vercel. The combat simulation is deterministic and covered by 142 Vitest tests and Playwright browser checks. The landing page uses GSAP, a WebGL shader for the fire and clouds, and multi-layer parallax. All art, voices and music were made with AI tools, then edited and assembled by hand. Not open source.
+
+Trailer: https://www.divaxshah.com/site/video/the-last-diya-trailer.mp4
+
+Tags: game, action RPG, Phaser, TypeScript, WebGL, solo.
+
 ### peel.
 
 URL: https://sticker.divaxshah.com
