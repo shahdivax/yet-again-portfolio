@@ -81,6 +81,18 @@ export const features: Work[] = [
 
 export const minors: Work[] = [
     {
+        title: "peel.",
+        year: "2026",
+        art: ["w-peel"],
+        body: "Turns any clip, GIF or X, Giphy or Tenor link into an animated WhatsApp sticker, made on your device. It went viral on launch day: about 1.28M views on X and 5,736 people on the site at once. 38,079 visitors in its first week.",
+        links: [
+            { label: "sticker.divaxshah.com", href: "https://sticker.divaxshah.com" },
+            { label: "X video downloader", href: "https://sticker.divaxshah.com/x-video-downloader" },
+            { label: "Code", href: "https://github.com/shahdivax/sticker-maker" },
+            { label: "Product Hunt", href: "https://www.producthunt.com/products/peel-10" },
+        ],
+    },
+    {
         title: "Ion",
         year: "2025",
         art: ["w-ion"],

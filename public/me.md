@@ -59,6 +59,18 @@ One-prompt creative production suite for images, video, and audio. It provides a
 
 Tags: SaaS, image generation, video generation, audio generation, multimodal AI, credits.
 
+### peel.
+
+URL: https://sticker.divaxshah.com
+
+Animated WhatsApp sticker maker and X video downloader. Drop a clip or GIF, or paste an X, Giphy or Tenor link, trim up to 4 seconds, and get an animated sticker encoded in the browser with gifenc. Free, no account, and nothing is uploaded to make the sticker. The X video downloader (https://sticker.divaxshah.com/x-video-downloader) lists every video in a post at every quality up to 4K and downloads straight from X.
+
+It went viral on launch night, Dec 10 to 11 2026: about 1.28M combined views on X, a peak of 5,736 people on the site at once, and Google's AI Overview described it as "the viral tool". Vercel Analytics counted 38,079 visitors and 50,830 page views in its first 7 days.
+
+Built solo with Vue 3 and Vite, running as a Cloudflare Worker on the free plan. Code: https://github.com/shahdivax/sticker-maker. Launched on Product Hunt (https://www.producthunt.com/products/peel-10) and Peerlist (https://peerlist.io/divaxshah/project/peel--animated-whatsapp-sticker-maker).
+
+Tags: web app, video processing, in-browser encoding, Cloudflare Workers, solo.
+
 ### Your Humanizer
 
 URL: https://yourhumanizer.com

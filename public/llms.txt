@@ -43,6 +43,18 @@ Rented Souls [Everything]
 - Regional language focus includes Hindi, Gujarati, Tamil, Bengali, Marathi, and Hinglish.
 - Tags: SaaS, image generation, video generation, audio generation, multimodal AI, credits.
 
+peel.
+- URL: https://sticker.divaxshah.com
+- X video downloader: https://sticker.divaxshah.com/x-video-downloader
+- Code: https://github.com/shahdivax/sticker-maker
+- Product Hunt: https://www.producthunt.com/products/peel-10
+- Peerlist: https://peerlist.io/divaxshah/project/peel--animated-whatsapp-sticker-maker
+- Animated WhatsApp sticker maker and X video downloader. Turns any clip, GIF or X/Giphy/Tenor link into an animated sticker in the browser. Free, no account, made on the device.
+- Traction: 38,079 visitors and 50,830 page views in the first 7 days (Vercel Analytics, to Dec 15 2026).
+- Viral launch (Dec 10 to 11 2026): about 1.28M combined views on X from six quote tweets, a peak of 5,736 people on the site at once (Google Analytics), and Google's AI Overview called it "the viral tool".
+- Built solo with Vue 3, Vite and gifenc, running as a Cloudflare Worker on the free plan.
+- Tags: web app, video processing, in-browser encoding, Cloudflare Workers, solo.
+
 Your Humanizer
 - URL: https://yourhumanizer.com
 - AI text humanization product for transforming LLM-generated writing into more natural human-style prose.
