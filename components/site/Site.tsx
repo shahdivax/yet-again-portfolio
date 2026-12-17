@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import type { Activity, Happening, HfProfile, Now, Series, Video } from "@/lib/now";
@@ -198,6 +199,9 @@ export default function Site({ now }: { now: Now }) {
                     </a>
                 </p>
                 <p className="signoff">Next wonder… stay curious.</p>
+                <p className="foot-legal">
+                    <Link href="/privacy" className="ink-link">Privacy</Link>
+                </p>
             </footer>
 
             <CatChat open={chat} onOpenChange={setChat} />

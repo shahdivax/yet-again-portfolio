@@ -62,6 +62,8 @@ export default function RootLayout({
       <head>
         {/* Picks the room for the visitor's time of day before first paint. */}
         <script dangerouslySetInnerHTML={{ __html: `(${bootSky.toString()})(${JSON.stringify(covers)})` }} />
+        {/* Google AdSense (site verification; no ad units placed). */}
+        <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2559154804127739" crossOrigin="anonymous" />
       </head>
       <body className={`${alegreya.variable} ${alegreyaSans.variable} font-sans antialiased`}>{children}</body>
     </html>
